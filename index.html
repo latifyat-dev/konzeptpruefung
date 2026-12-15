@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 Konzeptprüfung · Keloğlan und der Spiegel der Prinzessin</title>
+<meta name="description" content="B1 Konzeptprüfung zur Geschichte Keloğlan und der Spiegel der Prinzessin. Kein offizielles Zertifikat.">
+<style>
+:root{--p:#6b4fbb;--p2:#8c73d6;--bg:#f6f3fc;--ink:#231a3d;--ok:#1f8a4c;--bad:#b3402f;--card:#fff;--line:#ddd5f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--p);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.05rem}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:14px 14px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h2{font-size:1.15rem;margin:.2em 0 .6em}
+h3{font-size:1rem;margin:1em 0 .4em}
+.small{font-size:.82rem;color:#5a4d7a}
+.q{margin:12px 0;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.opt{display:block;margin:4px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt input{margin-right:8px}
+.opt.sel{background:#efe9fb;border-color:var(--p2)}
+select,textarea,input[type=text]{font:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;max-width:100%}
+textarea{width:100%;min-height:200px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 18px;background:var(--p);color:#fff;cursor:pointer}
+button.sec{background:#e9e2f8;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.bar{height:8px;background:#e5dcf7;border-radius:6px;overflow:hidden;margin:6px 0 0}
+.bar i{display:block;height:100%;background:var(--p2)}
+.story p{margin:.6em 0}
+details summary{cursor:pointer;font-weight:600}
+.ad{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#fcfbff}
+.rank{font-size:2.2rem;font-weight:800;text-align:center;margin:.2em 0}
+.res{text-align:center}
+.badge{display:inline-block;padding:4px 14px;border-radius:999px;color:#fff;font-weight:700}
+.badge.ok{background:var(--ok)}.badge.no{background:var(--bad)}
+.prens{font-size:4rem;text-align:center;animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:scale(1)}}
+.bubble{background:#efe9fb;border-radius:16px;padding:12px 16px;margin:8px auto;max-width:520px;text-align:center;font-weight:600}
+.bubble small{display:block;font-weight:400;color:#5a4d7a}
+.parts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.parts span{background:#f3effb;border-radius:10px;padding:4px 10px;font-size:.9rem}
+pre.copy{background:#f3effb;border-radius:10px;padding:10px;white-space:pre-wrap;text-align:left}
+.note{border-left:5px solid var(--p2)}
+.note li{margin:8px 0}
+.warn{background:#fff7e0;border:1px solid #f0d98a;border-radius:10px;padding:8px 10px;font-size:.88rem}
+.gap{display:inline-block}
+</style>
+</head>
+<body>
+<header>
+  <h1>B1 Konzeptprüfung</h1>
+  <p>Keloğlan und der Spiegel der Prinzessin</p>
+</header>
+<main id="app"></main>
+<noscript><main><p>Diese Seite braucht JavaScript.</p></main></noscript>
+
+<script>
+"use strict";
+/* ===== Einstellungen ===== */
+const HOEREN_AKTIV = false;           // true, sobald die Audiodateien in /audio liegen
+const NOTE_TITEL = "Latif Hoca'nın notu";
+const MAX_PUNKTE = 225;               // Schriftliche Prüfung (Lesen 75, Sprachbausteine 30, Hören 75, Schreiben 45)
+
+/* ===== Geschichte ===== */
+const STORY = [
+"Es war eine stille Nacht, und über der großen Stadt stand ein heller Mond. Nur in einem Fenster des Palastes brannte noch Licht. Dort saß die Tochter des Sultans und blickte traurig in die Dunkelheit. Unten auf dem leeren Platz stand ein junger Mann ohne ein einziges Haar auf dem Kopf. Er hieß Keloğlan, und er besaß weder Gold noch ein Pferd noch schöne Kleider. Niemand in der Stadt hätte geglaubt, dass gerade er die Prinzessin wieder zum Lächeln bringen würde. Vielleicht glaubte er es in dieser Nacht nicht einmal selbst. Aber manchmal beginnt eine große Geschichte genau dort, wo niemand hinschaut.",
+"Alles begann an einem ganz gewöhnlichen Morgen. Keloğlan saß mit seiner Mutter in ihrem kleinen Haus und aß eine einfache Suppe. Plötzlich hörten sie draußen laute Trommeln. Ein Bote des Sultans stand mitten auf dem Dorfplatz und rief, so laut er konnte: „Hört alle zu! Unser Sultan sucht einen mutigen Mann, der eine schwere Aufgabe lösen kann. Wer sie schafft, darf um die Hand seiner Tochter bitten!“ Die Leute redeten aufgeregt durcheinander. Keloğlan legte langsam seinen Löffel auf den Tisch. „Mutter, ich glaube, ich sollte in die Stadt gehen“, sagte er nachdenklich. Seine Mutter sah ihn lange an und schüttelte dann besorgt den Kopf.",
+"Zwei Tage später standen viele Männer im großen Saal des Palastes. Der Sultan saß auf seinem Thron, und neben ihm saß seine Tochter. An der Wand hing ein leerer, goldener Rahmen. „Seht diesen Rahmen“, sagte der Sultan mit ernster Stimme. „Früher hing hier der silberne Spiegel meiner verstorbenen Frau. Er ist die letzte Erinnerung, die meine Tochter an ihre Mutter hat. Vor einem Monat hat ihn ein Riese aus den schwarzen Bergen gestohlen. Wer den Spiegel zurückbringt, darf meine Tochter heiraten, wenn auch sie es möchte.“ Die Prinzessin sagte nichts, aber in ihren Augen standen Tränen. Alle merkten, wie sehr sie ihre Mutter vermisste.",
+"Zuerst gingen die reichen und vornehmen Männer los. Der Sohn eines Ministers nahm fünfzig Soldaten mit, weil er den Riesen mit Gewalt besiegen wollte. Doch als der Riese nur einmal laut nieste, rannten alle Soldaten davon, und der junge Herr rannte am schnellsten. Danach versuchte es ein reicher Kaufmann. Er belud zehn Kamele mit Gold, denn er war sicher, dass man alles kaufen kann. Der Riese nahm das Gold nicht einmal in die Hand. Er lachte so laut, dass die Berge zitterten, und schickte den Kaufmann nach Hause. Nach drei Wochen hatte kein Einziger Erfolg gehabt. Der Sultan verlor langsam jede Hoffnung, und seine Tochter wurde immer stiller.",
+"Als Keloğlan endlich vor den Thron trat, begannen die vornehmen Männer laut zu lachen. „Seht euch den an!“, rief der Sohn des Ministers. „Er hat nicht einmal Haare auf dem Kopf, und er will den Riesen besiegen!“ Keloğlan wurde ein bisschen rot, aber er blieb ruhig stehen. „Haare habe ich wirklich nicht“, antwortete er freundlich. „Aber zum Nachdenken brauche ich keine Haare, nur das, was darunter ist.“ Da musste die Prinzessin zum ersten Mal seit vielen Tagen lächeln. Der Sultan bemerkte es sofort. „Gut“, sagte er. „Du bekommst drei Tage Zeit. Aber erwarte nicht, dass ich dir Soldaten oder Gold gebe.“",
+"Keloğlan ging noch einmal nach Hause, und seine Mutter packte ihm Brot, Käse und ein paar Nüsse ein. Mehr hatten sie nicht. Dann machte er sich auf den Weg zu den schwarzen Bergen. Am Nachmittag sah er eine alte Frau, die erschöpft am Wegrand saß. „Junger Mann“, sagte sie leise, „ich habe seit gestern nichts gegessen.“ Keloğlan hatte selbst großen Hunger, trotzdem setzte er sich neben sie und teilte sein Brot. „Essen Sie nur, Großmutter“, sagte er. „Zu zweit schmeckt es sowieso besser.“ Die Frau aß und sah ihn dabei aufmerksam an. „Merk dir eines“, flüsterte sie. „Den Riesen besiegt man nicht mit dem Schwert. Er liebt Rätsel, und er ist sehr allein.“",
+"Als es Abend wurde, hörte Keloğlan ein leises, ängstliches Piepen. Zwischen zwei Büschen hing ein Netz, und darin zappelte ein kleiner blauer Vogel. Je mehr er sich bewegte, desto fester wurde das Netz. Keloğlan kniete sich hin und löste vorsichtig einen Faden nach dem anderen. Das dauerte lange, und seine Finger taten weh. Eigentlich hatte er keine Zeit zu verlieren, weil ihm nur noch zwei Tage blieben. Aber er konnte den Vogel nicht einfach dort lassen. „So, mein kleiner Freund, jetzt bist du frei“, sagte er schließlich. Der Vogel flog dreimal um seinen Kopf und verschwand zwischen den Bäumen. Keloğlan legte sich ins weiche Gras und schlief unter den Sternen ein.",
+"Am nächsten Morgen erreichte Keloğlan die schwarzen Berge. Vor einer riesigen Höhle saß der Riese. Er war so groß wie ein Turm, und seine Stimme klang wie Donner. In seiner Hand hielt er den silbernen Spiegel. „Schon wieder einer!“, brummte er. „Wo sind deine Soldaten? Wo ist dein Gold?“ Keloğlan spürte, wie seine Knie zitterten. Trotzdem sah er dem Riesen direkt in die Augen. „Ich habe keine Soldaten und kein Gold“, sagte er. „Ich habe nur ein bisschen Käse und viel Zeit zum Reden.“ Der Riese war so überrascht, dass er den Mund offen stehen ließ. So etwas hatte noch niemand zu ihm gesagt.",
+"„Na gut“, sagte der Riese und rieb sich die großen Hände. „Wir spielen ein Spiel. Ich stelle dir zwei Rätsel. Wenn du sie löst, darfst du mir auch eines stellen.“ Sie setzten sich ans Feuer, und der Riese begann: „Was wird größer, je mehr man davon wegnimmt?“ Keloğlan dachte an die Löcher, die er als Kind im Garten gegraben hatte. „Ein Loch!“, rief er. Der Riese knurrte, denn die Antwort war richtig. „Und was wird mehr, wenn man es teilt?“ Jetzt musste Keloğlan an die alte Frau und an das Brot denken. „Die Freude“, antwortete er. Der Riese schwieg lange und kratzte sich am Kopf.",
+"Nun war Keloğlan an der Reihe. Er überlegte gut und sagte dann: „Was kann man weder stehlen noch kaufen, sondern nur geschenkt bekommen?“ Der Riese dachte den ganzen Nachmittag nach. Er riet „Gold“, „Macht“ und „Edelsteine“, aber nichts davon war richtig. Schließlich ließ er die Schultern hängen. „Ich weiß es nicht“, sagte er. „Es ist die Freundschaft“, erklärte Keloğlan leise. Da lief eine dicke Träne über das Gesicht des Riesen. „Mir hat noch nie jemand etwas geschenkt“, flüsterte er. „Den Spiegel habe ich genommen, weil ich darin wenigstens ein Gesicht sehen wollte, das mich anschaut.“ Keloğlan brach seinen letzten Käse in zwei Teile und gab ihm die größere Hälfte. Am Abend gab der Riese ihm den Spiegel freiwillig zurück.",
+"Glücklich machte sich Keloğlan auf den Rückweg. Kurz vor der Stadt war er so müde, dass er unter einem Baum einschlief. Genau darauf hatte der Sohn des Ministers gewartet. Er war ihm heimlich gefolgt, und nun nahm er den Spiegel vorsichtig aus der Tasche. Dann ritt er so schnell wie möglich zum Palast. Als Keloğlan aufwachte, war die Tasche leer. Sein Herz wurde schwer wie ein Stein. „Alles war umsonst“, dachte er verzweifelt. In diesem Moment hörte er ein bekanntes Piepen. Der kleine blaue Vogel saß auf einem Ast und hielt ein Stück roten Stoff im Schnabel. Es stammte vom teuren Mantel des Diebes.",
+"Im Palast erzählte der Sohn des Ministers gerade stolz von seinem großen Kampf. Da öffnete sich die Tür, und Keloğlan trat ein, mit dem Vogel auf der Schulter. „Dieser Mann lügt!“, rief der junge Herr sofort. Der Sultan wusste nicht, wem er glauben sollte. Da stand die Prinzessin auf und sagte: „Wer wirklich beim Riesen war, kann uns bestimmt erzählen, was der Riese sich wünscht.“ Der Dieb wurde blass. „Gold natürlich“, stotterte er. Keloğlan schüttelte den Kopf. „Er wünscht sich einen Freund“, sagte er und erzählte alles von Anfang an. Dann zeigte er das rote Stück Stoff. Es passte genau in das Loch im Mantel des Ministersohns.",
+"Der Sultan dachte lange nach. Ein armer Junge ohne Haare als Mann seiner Tochter? Aber er hatte sein Wort gegeben. Er fragte die Prinzessin, was sie selbst wollte. „Er hat mir die Erinnerung an meine Mutter zurückgebracht“, antwortete sie. „Und er sagt die Wahrheit, auch wenn alle über ihn lachen. Ja, ich möchte ihn kennenlernen und heiraten.“ Einige Monate später feierte die ganze Stadt eine große Hochzeit. Keloğlans Mutter saß in der ersten Reihe und weinte vor Freude. Und ganz hinten, an einem besonders großen Tisch, saß ein Gast aus den schwarzen Bergen. Auch als Ehemann der Prinzessin blieb Keloğlan einfach und ehrlich. Denn nicht das Aussehen und nicht das Gold hatten ihm geholfen, sondern sein Verstand, sein Mut und sein gutes Herz."
+];
+
+/* ===== Aufgaben ===== */
+const L1 = {
+  pts: 5,
+  head: {a:"Ein guter Rat für den Weg", b:"Mit Gewalt und Gold hat niemand Erfolg", c:"Der Dieb wird entlarvt", d:"Hilfe für ein Tier", e:"Rätsel statt Kampf", f:"Ein Fest für die ganze Stadt", g:"Keloğlan verliert sein Haus", h:"Der Sultan sucht einen Soldaten"},
+  items: [
+    {n:1, t:"Der Sohn des Ministers nahm fünfzig Soldaten mit. Doch als der Riese einmal laut nieste, rannten alle davon. Danach kam ein reicher Kaufmann mit zehn Kamelen voller Gold. Der Riese lachte nur und schickte ihn nach Hause.", a:"b"},
+    {n:2, t:"Am Nachmittag saß eine alte Frau erschöpft am Wegrand. Keloğlan hatte selbst Hunger, aber er teilte sein Brot mit ihr. Zum Dank sagte sie ihm etwas, das ihm später sehr half.", a:"a"},
+    {n:3, t:"Am Abend hörte Keloğlan ein leises Piepen. Ein kleiner blauer Vogel hing in einem Netz. Obwohl er wenig Zeit hatte, löste Keloğlan Faden für Faden und machte den Vogel frei.", a:"d"},
+    {n:4, t:"Der Riese stellte zwei Rätsel, und Keloğlan löste beide. Dann stellte Keloğlan ein Rätsel, und der Riese fand die Antwort nicht. Am Ende gab der Riese den Spiegel freiwillig zurück.", a:"e"},
+    {n:5, t:"Der Sohn des Ministers erzählte im Palast stolz von einem Kampf, der nie stattgefunden hatte. Dann zeigte Keloğlan ein Stück roten Stoff. Es passte genau in das Loch im Mantel des jungen Herrn.", a:"c"}
+  ]
+};
+const L2 = {
+  pts: 5,
+  items: [
+    {n:6, q:"Was antwortete Keloğlan, als die vornehmen Männer über ihn lachten?", o:["Er brauche zum Nachdenken keine Haare.","Er habe mehr Gold als sie.","Er wolle lieber nach Hause gehen."], a:0},
+    {n:7, q:"Warum befreite Keloğlan den Vogel, obwohl er wenig Zeit hatte?", o:["Die alte Frau hatte es verlangt.","Er konnte den Vogel nicht einfach dort lassen.","Der Vogel hatte ihm Gold versprochen."], a:1},
+    {n:8, q:"Warum hatte der Riese den Spiegel genommen?", o:["Er wollte ihn verkaufen.","Er wollte die Prinzessin ärgern.","Er wollte ein Gesicht sehen, das ihn anschaut."], a:2},
+    {n:9, q:"Was riet der Riese bei Keloğlans Rätsel?", o:["Gold, Macht und Edelsteine.","Die Freundschaft.","Brot und Käse."], a:0},
+    {n:10, q:"Warum möchte die Prinzessin Keloğlan heiraten?", o:["Er ist reicher als alle anderen Männer.","Er hat ihr die Erinnerung an ihre Mutter zurückgebracht und sagt die Wahrheit.","Der Sultan hat es befohlen."], a:1}
+  ]
+};
+const L3 = {
+  pts: 2.5,
+  ads: {
+    a:"Bäckerei Fatma. Frisches Brot jeden Morgen ab 6 Uhr. Heute Nuss-Brötchen: zwei zum Preis von einem. Wir liefern auch nach Hause. Montag bis Samstag.",
+    b:"Kamelhof Selim. Wir vermieten Kamele für Reisen in die Berge. Anfänger bekommen eine Einführung. Bitte einen Tag vorher reservieren.",
+    c:"Geschichtenabend im Teehaus. Jeden Freitag erzählt Großvater Hasan Märchen für Kinder. Der Eintritt ist frei. Beginn: 18 Uhr.",
+    d:"Schneiderei Ayşe. Wir reparieren Kleider und Mäntel schnell und günstig. Auch Löcher im Stoff sind kein Problem. Abholung nach zwei Tagen.",
+    e:"Heilerin Zeynep. Husten, Halsschmerzen, müde Beine? Kräutertees und Salben aus eigenem Garten. Sprechstunde dienstags und donnerstags vormittags.",
+    f:"Tierfreunde-Verein. Wir suchen Helfer für verletzte Vögel. Wer Zeit und Geduld hat, meldet sich im Palastgarten. Keine Vorkenntnisse nötig.",
+    g:"Brunnenbauer Osman. Kein Wasser im Hof? Wir graben neue Brunnen, auch in steinigem Boden. Der erste Besuch zum Messen ist kostenlos.",
+    h:"Goldschmied Mehmet. Ringe, Ketten und Ohrringe nach Wunsch. Bei Eheringen ist die Gravur kostenlos. Montags geschlossen.",
+    i:"Rätselwettbewerb auf dem Platz. Am Sonntag um 15 Uhr lösen Teams Rätsel. Der Sieger bekommt einen Korb mit Käse und Nüssen. Anmeldung beim Boten.",
+    j:"Karawanenhaus „Zur Oase“. Übernachtung ab drei Münzen, Frühstück inklusive. Ställe für Pferde und Kamele vorhanden. Anreise ab 14 Uhr.",
+    k:"Kleine Schule am Fluss. Erwachsene lernen Lesen und Schreiben, abends zweimal pro Woche. Der Kurs beginnt im März. Anmeldung bei Lehrer Ali.",
+    l:"Musikschule Elif. Gitarre und Saz für Kinder ab sechs Jahren. Die Probestunde ist gratis. Instrumente kann man ausleihen."
+  },
+  items: [
+    {n:11, t:"Ein Mann will in die Berge reisen, aber nicht zu Fuß gehen.", a:"b"},
+    {n:12, t:"Eine Frau hat Halsschmerzen und möchte etwas Natürliches.", a:"e"},
+    {n:13, t:"Ein Paar sucht zwei Eheringe mit eingravierten Namen.", a:"h"},
+    {n:14, t:"Ein Junge hat einen verletzten Vogel gefunden und möchte ihm helfen.", a:"f"},
+    {n:15, t:"Ein Reisender kommt spät am Abend an und braucht ein Bett und einen Platz für sein Pferd.", a:"j"},
+    {n:16, t:"Eine Mutter möchte am Freitagabend mit ihren Kindern zu einer Märchenstunde gehen, die nichts kostet.", a:"c"},
+    {n:17, t:"Ein Mann hat ein Loch im Mantel und braucht ihn bald wieder.", a:"d"},
+    {n:18, t:"Eine Mutter möchte, dass ihre Tochter Musik lernt, aber sie besitzt kein Instrument.", a:"l"},
+    {n:19, t:"Ein Mann kann nicht lesen und möchte es abends lernen, weil er tagsüber arbeitet.", a:"k"},
+    {n:20, t:"Ein Rätselfreund möchte am Wochenende mit seinen Freunden einen Preis gewinnen.", a:"i"}
+  ]
+};
+const SB1 = {
+  pts: 1.5,
+  text: "Liebe Mutter,\n\nich schreibe dir aus den schwarzen Bergen. Der Weg war lang, {21} ich bin nicht müde. Gestern habe ich eine alte Frau getroffen, {22} Hunger hatte. Ich habe mein Brot mit {23} geteilt. Sie hat mir erzählt, {24} der Riese gern Rätsel löst. Heute Morgen {25} ich vor der großen Höhle angekommen. Der Riese saß dort und sah gefährlich aus, und ich habe {26} ein bisschen gefürchtet. Ohne die alte Frau {27} ich den Riesen nie verstanden. Am Ende gab er mir den {28} Spiegel zurück. Vor einem Monat {29} der Spiegel von dem Riesen gestohlen. Ich freue mich schon {30} das Wiedersehen mit dir.\n\nDein Keloğlan",
+  items: {
+    21:{o:["aber","denn","sondern"],a:0,topic:"Konj"},
+    22:{o:["der","die","das"],a:1,topic:"Rel"},
+    23:{o:["sie","ihr","ihn"],a:1,topic:"Dat"},
+    24:{o:["weil","dass","ob"],a:1,topic:"dass"},
+    25:{o:["bin","habe","war"],a:0,topic:"Perf"},
+    26:{o:["mich","mir","sich"],a:0,topic:"Refl"},
+    27:{o:["hätte","habe","hatte"],a:0,topic:"KonjII"},
+    28:{o:["silberner","silbernen","silbernem"],a:1,topic:"Adj"},
+    29:{o:["wurde","hat","ist"],a:0,topic:"Passiv"},
+    30:{o:["auf","über","für"],a:0,topic:"Praep"}
+  }
+};
+const SB2 = {
+  pts: 1.5,
+  words: {a:"Freude",b:"eingeladen",c:"Reihe",d:"hörten",e:"Hochzeit",f:"glücklich",g:"nachgedacht",h:"Nachbarn",i:"müde",j:"Mut",k:"ehrlich",l:"langsam",m:"Gold",n:"gegangen",o:"gelaufen"},
+  text: "Einige Monate später fand die {31} statt. Der Sultan war so {32} wie nie zuvor, denn seine Tochter lachte wieder. Keloğlans Mutter saß in der ersten {33} und weinte vor {34}. Auch der Riese war {35} worden. Er hatte lange {36}, was er mitbringen sollte. Er brachte kein {37}, sondern ein selbstgemachtes Lied. Die Gäste {38} ihm gerührt zu. Keloğlan blieb auch als Ehemann {39} und einfach. Er hatte genug {40}, um die Wahrheit zu sagen.",
+  ans: {31:"e",32:"f",33:"c",34:"a",35:"b",36:"g",37:"m",38:"d",39:"k",40:"j"}
+};
+/* Hören: Texte stammen aus dem Video (Audio-Dateien folgen). r = richtig (true) / falsch (false) */
+const H1 = {pts:5, plays:2, items:[
+  {id:"h1_1", n:41, s:"Keloğlan besitzt am Anfang viel Gold und ein Pferd.", r:false},
+  {id:"h1_2", n:42, s:"Der Bote des Sultans sucht einen mutigen Mann für eine schwere Aufgabe.", r:true},
+  {id:"h1_3", n:43, s:"Der Spiegel gehörte der verstorbenen Frau des Sultans.", r:true},
+  {id:"h1_4", n:44, s:"Die vornehmen Männer haben den Riesen besiegt.", r:false},
+  {id:"h1_5", n:45, s:"Keloğlan bringt die Prinzessin zum Lächeln.", r:true}]};
+const H2 = {pts:2.5, plays:1, audio:"h2", items:[
+  {n:46, s:"Der Riese fragt Keloğlan zuerst nach seinen Soldaten und seinem Gold.", r:true},
+  {n:47, s:"Keloğlan hat nur etwas Käse und Zeit zum Reden dabei.", r:true},
+  {n:48, s:"Der Riese möchte mit Keloğlan kämpfen.", r:false},
+  {n:49, s:"Der Riese stellt Keloğlan drei Rätsel.", r:false},
+  {n:50, s:"Auf das erste Rätsel antwortet Keloğlan: „Ein Loch.“", r:true},
+  {n:51, s:"Die Antwort auf das zweite Rätsel ist „das Geld“.", r:false},
+  {n:52, s:"Keloğlans Rätsel handelt von etwas, das man weder stehlen noch kaufen kann.", r:true},
+  {n:53, s:"Der Riese rät zum Beispiel Gold, Macht und Edelsteine.", r:true},
+  {n:54, s:"Der Riese hat den Spiegel genommen, weil er ihn verkaufen wollte.", r:false},
+  {n:55, s:"Keloğlan gibt dem Riesen die größere Hälfte seines Käses.", r:true}]};
+const H3 = {pts:5, plays:2, items:[
+  {id:"h3_1", n:56, s:"Die alte Frau hat heute Morgen schon gefrühstückt.", r:false},
+  {id:"h3_2", n:57, s:"Je mehr sich der Vogel bewegte, desto fester wurde das Netz.", r:true},
+  {id:"h3_3", n:58, s:"Der Sohn des Ministers nahm den Spiegel, während Keloğlan schlief.", r:true},
+  {id:"h3_4", n:59, s:"Der Sohn des Ministers antwortet richtig: Der Riese wünscht sich Gold.", r:false},
+  {id:"h3_5", n:60, s:"Die Hochzeit fand schon am nächsten Tag statt.", r:false}]};
+
+const SCHREIBEN = {
+  aufgabe: "Du hast die Geschichte von Keloğlan und dem Spiegel der Prinzessin gehört. Du schreibst deinem Freund Keloğlan eine E-Mail (ca. 80 Wörter). Schreibe etwas zu allen vier Punkten:",
+  punkte: ["Sag ihm, was dir an seiner Geschichte am besten gefallen hat.","Schreib, was du an seiner Stelle beim Riesen gemacht hättest.","Stell ihm eine Frage zum Riesen oder zur Prinzessin.","Lade ihn zu einem Treffen ein."]
+};
+
+/* ===== Prens und Ränge ===== */
+const RAENGE = [
+  {min:203, name:"Legende", de:"Digga, du bist eine Legende!", tr:"Dostum, sen bir efsanesin!", emoji:"🏆"},
+  {min:180, name:"Boss", de:"Alta, du bist der Boss im Palast!", tr:"Dostum, sen sarayın patronusun!", emoji:"👑"},
+  {min:158, name:"Profi", de:"Mensch, starke Leistung! Du bist ein Profi.", tr:"Vay be, güçlü bir sonuç! Sen bir profisin.", emoji:"⭐"},
+  {min:135, name:"Kumpel", de:"Bestanden! Mensch, du bist jetzt mein Kumpel.", tr:"Geçtin! Vay be, artık benim dostumsun.", emoji:"🤝"},
+  {min:0, name:"Frischling", de:"Noch nicht bestanden, Digga. Aber du hast angefangen!", tr:"Henüz geçemedin, dostum. Ama başladın!", emoji:"🌱"}
+];
+
+/* ===== Hoca-Notiz Texte ===== */
+const SB_NOTE = {
+  Konj:"aber, denn, sondern hani biraz kafa karıştırıyor. Kısa kural: aber = ama, denn = çünkü, sondern = „değil, ... dır“. „Ich bin nicht müde, sondern hungrig.“",
+  Rel:"„die“ mi „der“ mi diye duruyorsan normal. Bak: eine Frau, die Hunger hatte. Önce isme bak: Frau dişil, o yüzden „die“.",
+  Dat:"„mit“ gelince arkasından Dativ gelir. Mit ihr, mit ihm. Bunu ezberleme, „mit“ görünce „ihr“ de, tamam mı?",
+  dass:"dass cümlesinde fiil sona gider. „Sie sagt, dass der Riese gern Rätsel löst.“ Fiili sona at, bitti.",
+  Perf:"Gitmek, gelmek gibi hareket fiilleri „sein“ ile kurulur. „Ich bin angekommen.“ Hareket var mı? Sein.",
+  Refl:"sich fürchten, sich freuen gibi „kendine“ dönen fiiller var, hani. „Ich habe mich gefürchtet.“",
+  KonjII:"„Ohne X hätte ich ...“ kalıbını bir kez oturt, B1'de çok işine yarar. „Ohne dich hätte ich es nicht geschafft.“",
+  Adj:"Sıfat sonları herkesin derdi, yalnız değilsin. „den silbernen Spiegel“: den görünce -en.",
+  Passiv:"Pasifte „wurde + Partizip“ var. „Der Spiegel wurde gestohlen.“ Kim yaptı değil, ne oldu önemli.",
+  Praep:"sich freuen auf (gelecek), sich freuen über (şimdi). Bunu bir kez ayır, bitti."
+};
+const BOLUM_NOTE = {
+  L3:"İlanlarda aradığın şeyi hızlı bulmak ayrı bir beceri. Bütün metni okuma, anahtar kelimeyi ara.",
+  H2:"Uzun diyalogda önce soruları oku, sonra dinle. Böyle yapınca kulak neyi arayacağını biliyor.",
+  SB2:"Boşluğun isim mi, fiil mi, sıfat mı olduğuna bak. Yarısı oradan çözülüyor."
+};
+
+/* ===== Hilfsfunktionen ===== */
+const app = document.getElementById("app");
+const S = { name:"", step:0, a:{}, text:"" };
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for(const k in (attrs||{})){
+    const v = attrs[k];
+    if(k==="class") e.className = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(v===true) e.setAttribute(k,"");
+    else if(v!==false && v!=null) e.setAttribute(k, v);
+  }
+  for(const c of kids.flat()){
+    if(c==null||c===false) continue;
+    e.appendChild(typeof c==="string"||typeof c==="number" ? document.createTextNode(String(c)) : c);
+  }
+  return e;
+}
+function steps(){
+  const s = [
+    {id:"intro", titel:"Start"},
+    {id:"l1", titel:"Lesen 1"}, {id:"l2", titel:"Lesen 2"}, {id:"l3", titel:"Lesen 3"},
+    {id:"s1", titel:"Sprachbausteine 1"}, {id:"s2", titel:"Sprachbausteine 2"}
+  ];
+  if(HOEREN_AKTIV) s.push({id:"h1", titel:"Hören 1"},{id:"h2", titel:"Hören 2"},{id:"h3", titel:"Hören 3"});
+  s.push({id:"w", titel:"Schreiben"}, {id:"res", titel:"Ergebnis"});
+  return s;
+}
+function setAns(k, v){ S.a[k] = v; }
+function radioGroup(key, options, onChange){
+  const box = h("div");
+  options.forEach((label, i)=>{
+    const id = key+"_"+i;
+    const inp = h("input", {type:"radio", name:key, id, value:String(i)});
+    if(S.a[key]===i) inp.checked = true;
+    const lab = h("label", {class:"opt"+(S.a[key]===i?" sel":""), for:id}, inp, label);
+    inp.addEventListener("change", ()=>{
+      setAns(key, i);
+      box.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+      lab.classList.add("sel");
+      if(onChange) onChange(i);
+    });
+    box.appendChild(lab);
+  });
+  return box;
+}
+function selectBox(key, options){ // options: [[value,label],...]
+  const sel = h("select", {"aria-label":key});
+  sel.appendChild(h("option", {value:""}, "–"));
+  options.forEach(([v,l])=> sel.appendChild(h("option", {value:v}, l)));
+  if(S.a[key]!=null) sel.value = S.a[key];
+  sel.addEventListener("change", ()=> setAns(key, sel.value));
+  return sel;
+}
+function progress(i, n){
+  return h("div", {}, h("div", {class:"small"}, "Schritt "+(i+1)+" von "+n+" · "+steps()[i].titel),
+    h("div",{class:"bar"}, h("i",{style:"width:"+Math.round((i/(n-1))*100)+"%"})));
+}
+function nav(i){
+  const n = steps().length;
+  return h("div",{class:"nav"},
+    i>1 ? h("button",{class:"sec", onclick:()=>go(i-1)},"Zurück") : h("span"),
+    i<n-2 ? h("button",{onclick:()=>go(i+1)},"Weiter")
+          : h("button",{onclick:()=>go(i+1)}, "Ergebnis anzeigen"));
+}
+function go(i){ S.step = i; render(); window.scrollTo(0,0); }
+
+/* ===== Seiten ===== */
+function pageIntro(){
+  const inp = h("input",{type:"text", maxlength:"20", placeholder:"Dein Name oder Spitzname", value:S.name, autocomplete:"off"});
+  inp.addEventListener("input", ()=> S.name = inp.value.slice(0,20));
+  return h("div",{class:"card"},
+    h("h2",{},"Willkommen zur Konzeptprüfung!"),
+    h("p",{},"Du hast die Geschichte von Keloğlan und dem Spiegel der Prinzessin gesehen? Dann zeig, was du verstanden hast. Die Aufgaben sind nach dem Muster einer B1-Prüfung gebaut."),
+    h("p",{class:"small"},"Hoş geldin! Bu bir konsept sınavı: hikayeyi izlediysen soruları çözebilirsin. Hiçbir şey kaydedilmez, her şey tarayıcında kalır."),
+    h("p",{}, h("b",{},"Wie heißt du? "), "(Name oder Spitzname, frei wählbar)"),
+    inp,
+    h("div",{class:"warn", style:"margin-top:12px"}, "Dies ist eine Konzeptprüfung im Stil einer B1-Prüfung. Sie ist kein offizielles Zertifikat."),
+    h("div",{class:"nav"}, h("span"), h("button",{onclick:()=>go(1)},"Los geht's"))
+  );
+}
+function storyBox(){
+  return h("details",{class:"card"}, h("summary",{},"Lesetext: die Geschichte anzeigen"),
+    h("div",{class:"story"}, STORY.map(p=>h("p",{},p))));
+}
+function pageL1(){
+  const opts = Object.entries(L1.head).map(([k,v])=>[k, k+") "+v]);
+  return h("div",{},
+    h("div",{class:"card"}, h("h2",{},"Leseverstehen Teil 1"),
+      h("p",{},"Hier siehst du fünf kurze Texte und acht Überschriften (a–h). Welche Überschrift passt zu welchem Text? Drei Überschriften bleiben übrig."),
+      L1.items.map(it=>h("div",{class:"q"}, h("p",{}, h("b",{}, it.n+". "), it.t), selectBox("l1_"+it.n, opts)))),
+    storyBox());
+}
+function pageL2(){
+  return h("div",{},
+    h("div",{class:"card"}, h("h2",{},"Leseverstehen Teil 2"), h("p",{},"Lies den Text der Geschichte. Welche Lösung ist richtig?"),
+      L2.items.map(it=>h("div",{class:"q"}, h("p",{}, h("b",{}, it.n+". "), it.q), radioGroup("l2_"+it.n, it.o)))),
+    storyBox());
+}
+function pageL3(){
+  const opts = Object.keys(L3.ads).map(k=>[k, k]);
+  return h("div",{},
+    h("div",{class:"card"}, h("h2",{},"Leseverstehen Teil 3"),
+      h("p",{},"Zehn Personen suchen etwas (11–20). Welcher Aushang (a–l) passt? Zwei Aushänge bleiben übrig."),
+      L3.items.map(it=>h("div",{class:"q"}, h("p",{}, h("b",{}, it.n+". "), it.t), selectBox("l3_"+it.n, opts)))),
+    h("div",{class:"card"}, h("h3",{},"Aushänge vom Marktplatz"),
+      Object.entries(L3.ads).map(([k,t])=>h("div",{class:"ad"}, h("b",{}, k+") "), t))));
+}
+function inlineGaps(text, build){
+  const wrap = h("div",{style:"white-space:pre-wrap;line-height:2.2"});
+  text.split(/(\{\d+\})/).forEach(part=>{
+    const m = part.match(/^\{(\d+)\}$/);
+    if(m) wrap.appendChild(h("span",{class:"gap"}, h("b",{}, "("+m[1]+") "), build(m[1]), " "));
+    else wrap.appendChild(document.createTextNode(part));
+  });
+  return wrap;
+}
+function pageS1(){
+  return h("div",{class:"card"}, h("h2",{},"Sprachbausteine Teil 1: Grammatik"),
+    h("p",{},"Wähle für jede Lücke (21–30) die richtige Lösung."),
+    inlineGaps(SB1.text, n=> selectBox("s1_"+n, SB1.items[n].o.map((w,i)=>[String(i), w]))));
+}
+function pageS2(){
+  const list = Object.entries(SB2.words).map(([k,v])=>k+") "+v).join("   ");
+  const opts = Object.entries(SB2.words).map(([k,v])=>[k, k+") "+v]);
+  return h("div",{class:"card"}, h("h2",{},"Sprachbausteine Teil 2: Wortschatz"),
+    h("p",{},"Welches Wort passt in welche Lücke (31–40)? Fünf Wörter bleiben übrig."),
+    h("p",{class:"small"}, list),
+    inlineGaps(SB2.text, n=> selectBox("s2_"+n, opts)));
+}
+function audioItem(src, maxPlays, key){
+  const info = h("span",{class:"small"}, "");
+  const btn = h("button",{class:"sec"}, "▶ Anhören");
+  let plays = 0;
+  function upd(){ info.textContent = " "+(maxPlays-plays)+" mal möglich"; if(plays>=maxPlays) btn.disabled = true; }
+  const a = new Audio(src);
+  a.addEventListener("ended", ()=>{ upd(); });
+  a.addEventListener("error", ()=>{ info.textContent=" Audio noch nicht verfügbar"; btn.disabled=true; });
+  btn.addEventListener("click", ()=>{ if(plays<maxPlays){ plays++; a.currentTime=0; a.play(); upd(); } });
+  upd();
+  return h("div",{}, btn, info);
+}
+function hoerPage(titel, intro, cfg, teil){
+  return h("div",{class:"card"}, h("h2",{},titel), h("p",{},intro),
+    cfg.audio ? h("div",{class:"q"}, audioItem("audio/"+cfg.audio+".mp3", cfg.plays, cfg.audio)) : null,
+    cfg.items.map(it=>h("div",{class:"q"},
+      !cfg.audio ? audioItem("audio/"+it.id+".mp3", cfg.plays, it.id) : null,
+      h("p",{}, h("b",{}, it.n+". "), it.s),
+      radioGroup("h"+teil+"_"+it.n, ["richtig","falsch"]))));
+}
+function pageW(){
+  const ta = h("textarea",{placeholder:"Lieber Keloğlan, ..."}, S.text);
+  const cnt = h("div",{class:"small"}, "0 Wörter");
+  function count(){ S.text = ta.value; cnt.textContent = words(ta.value).length+" Wörter"; }
+  ta.addEventListener("input", count);
+  setTimeout(count,0);
+  return h("div",{class:"card"}, h("h2",{},"Schriftlicher Ausdruck"),
+    h("p",{}, SCHREIBEN.aufgabe),
+    h("ol",{}, SCHREIBEN.punkte.map(p=>h("li",{},p))),
+    h("p",{class:"small"},"Überlege dir vor dem Schreiben einen Betreff, eine Anrede und einen Gruß. Rechtschreibung und Großschreibung kosten keine Punkte."),
+    ta, cnt);
+}
+
+/* ===== Bewertung ===== */
+function words(t){ return (t.trim().match(/[\p{L}\p{N}'’-]+/gu)||[]); }
+function scoreWriting(t){
+  const w = words(t).length, low = t.toLowerCase();
+  const kw = [
+    /gefall|toll|schön|super|gut|spannend|lustig|beste|mag|liebe/,
+    /würde|hätte|an deiner stelle|an seiner stelle|riese|rätsel|spiegel/,
+    /\?|\b(wie|was|warum|wo|wann|wer|hast du|bist du|kannst du)\b/,
+    /treff|komm|einlad|samstag|sonntag|kaffee|morgen|nächste|wochenende|zusammen/
+  ];
+  let inhalt = 0;
+  kw.forEach(r=>{ if(r.test(low)) inhalt+=6; else if(w>=40) inhalt+=3; });
+  const umfang = w>=40 ? 6 : w>=25 ? 3 : 0;
+  const anrede = /^\s*(hallo|lieber|liebe|hi|hey|servus|guten)/.test(low) ? 3 : 0;
+  const gruss = /(grüße|gruß|tschüss|bis bald|bis dann|dein |deine )/.test(low) ? 2 : 0;
+  const conn = (low.match(/\b(weil|obwohl|wenn|dass|und|aber|denn|damit|deshalb)\b/g)||[]).length;
+  const verb = conn>=3 ? 5 : conn>=1 ? 3 : 0;
+  const sentences = t.split(/[.!?\n]+/).filter(s=>words(s).length>=3).length;
+  const verst = sentences>=4 ? 5 : sentences>=2 ? 3 : 0;
+  let total = Math.min(45, inhalt+umfang+anrede+gruss+verb+verst);
+  if(w>=25) total = Math.max(total, 15);
+  if(w===0) total = 0;
+  return {total, w, conn, sentences, anrede:anrede>0, gruss:gruss>0, hasLow:low};
+}
+function evaluate(){
+  const r = {parts:{}, wrongSB1:[], max:0, got:0};
+  function add(id, got, max){ r.parts[id]={got,max}; r.got+=got; r.max+=max; }
+  let g=0;
+  L1.items.forEach(it=>{ if(S.a["l1_"+it.n]===it.a) g+=L1.pts; }); add("L1", g, 25);
+  g=0; L2.items.forEach(it=>{ if(S.a["l2_"+it.n]===it.a) g+=L2.pts; }); add("L2", g, 25);
+  g=0; L3.items.forEach(it=>{ if(S.a["l3_"+it.n]===it.a) g+=L3.pts; }); add("L3", g, 25);
+  g=0; Object.keys(SB1.items).forEach(n=>{ const it=SB1.items[n]; if(S.a["s1_"+n]===String(it.a)) g+=SB1.pts; else r.wrongSB1.push(it.topic); }); add("SB1", g, 15);
+  g=0; Object.keys(SB2.ans).forEach(n=>{ if(S.a["s2_"+n]===SB2.ans[n]) g+=SB2.pts; }); add("SB2", g, 15);
+  if(HOEREN_AKTIV){
+    g=0; H1.items.forEach(it=>{ if(S.a["h1_"+it.n]===(it.r?0:1)) g+=H1.pts; }); add("H1", g, 25);
+    g=0; H2.items.forEach(it=>{ if(S.a["h2_"+it.n]===(it.r?0:1)) g+=H2.pts; }); add("H2", g, 25);
+    g=0; H3.items.forEach(it=>{ if(S.a["h3_"+it.n]===(it.r?0:1)) g+=H3.pts; }); add("H3", g, 25);
+  }
+  r.w = scoreWriting(S.text); add("W", r.w.total, 45);
+  r.pct = r.got/r.max;
+  r.points = Math.round(r.pct*MAX_PUNKTE);
+  r.rank = RAENGE.find(x=>r.points>=x.min);
+  r.bestanden = r.points>=135;
+  return r;
+}
+function hocaNote(r){
+  const items = [];
+  const seen = new Set();
+  r.wrongSB1.forEach(t=>{ if(!seen.has(t) && items.length<3){ seen.add(t); items.push(SB_NOTE[t]); } });
+  ["L3","H2","SB2"].forEach(k=>{ const p=r.parts[k]; if(p && p.got/p.max<0.6 && items.length<3) items.push(BOLUM_NOTE[k]); });
+  const w = r.w;
+  if(w.w>=10 && items.length<3){
+    if(w.conn===0) items.push("Cümleleri weil ya da obwohl ile bağlamayı dene, yazın çok daha akıcı olur.");
+    else if(/weil\s+(ich|du|er|sie|es|wir|ihr|man)\s+(bin|habe|hat|ist|war|will|kann|muss|mag|gehe|komme|finde|bist|hast|hatte|konnte)\b/.test(w.hasLow)) items.push("weil'den sonra fiil sona gider, bir daha bak istersen. (Bu bir tahmin, yanılıyor olabilirim.)");
+    else if(!w.anrede || !w.gruss) items.push("E-postaya „Lieber Keloğlan“ ile başla, „Viele Grüße“ ile bitir. İz bırakır.");
+  }
+  const acilis = !r.bestanden ? "Daha olmadı ama yol çok güzel, dostum. Yanlışlar bize hangi konuya bakmamız gerektiğini söylüyor, tamam mı?"
+    : r.points>=180 ? "Vallahi muazzam bir sonuç dostum. Bak, birkaç küçük detaya beraber bakalım, o kadar."
+    : "Güzel, geçtin. Bak, şu konulara bir daha göz atarsak seviyeyi sağlamlaştırırız.";
+  return {acilis, items};
+}
+function pageResult(){
+  const r = evaluate();
+  const name = (S.name||"").trim() || "Gast";
+  const sym = k=> (r.parts[k] ? (r.parts[k].got/r.parts[k].max>=0.6 ? "✅" : "🔸") : "");
+  const lesen = (r.parts.L1.got+r.parts.L2.got+r.parts.L3.got)/75>=0.6 ? "✅":"🔸";
+  const sb = r.parts.SB1.got+r.parts.SB2.got>=18 ? "✅":"🔸";
+  const hoer = HOEREN_AKTIV ? ((r.parts.H1.got+r.parts.H2.got+r.parts.H3.got)/75>=0.6?"✅":"🔸") : null;
+  const schr = r.parts.W.got/45>=0.6 ? "✅":"🔸";
+  const parts = ["Lesen "+lesen, "Sprachbausteine "+sb, hoer?("Hören "+hoer):null, "Schreiben "+schr].filter(Boolean);
+  const shareUrl = location.href.split("#")[0];
+  const card = "Keloğlan-Test "+r.points+"/"+MAX_PUNKTE+" · Rang: "+r.rank.name+" "+r.rank.emoji+"\n"+parts.join(" ")+"\nSen kaç yaptın? "+shareUrl;
+  const note = hocaNote(r);
+  const copyBtn = h("button",{class:"sec", onclick:async()=>{
+    try{ await navigator.clipboard.writeText(card); copyBtn.textContent="Kopiert ✓"; }catch(e){ copyBtn.textContent="Bitte Text markieren und kopieren"; }
+  }}, "Textkarte kopieren");
+  const shareBtn = navigator.share ? h("button",{onclick:()=>navigator.share({text:"Keloğlan-Testi'nde Rang: "+r.rank.name+" oldum! Sen kaç yaparsın?", url:shareUrl}).catch(()=>{})}, "Teilen") : null;
+  return h("div",{},
+    h("div",{class:"card res"},
+      h("div",{class:"prens"}, "🤴"),
+      h("div",{class:"bubble"}, r.rank.de, h("small",{}, r.rank.tr)),
+      h("div",{class:"rank"}, r.rank.emoji+" "+r.rank.name),
+      h("p",{}, h("b",{}, name)),
+      h("span",{class:"badge "+(r.bestanden?"ok":"no")}, r.bestanden?"Bestanden":"Nicht bestanden"),
+      h("p",{style:"font-size:1.4rem;margin:.4em 0"}, r.points+" / "+MAX_PUNKTE),
+      h("div",{class:"parts"}, parts.map(p=>h("span",{},p))),
+      !HOEREN_AKTIV ? h("p",{class:"small"},"Prototyp: Der Hörteil ist noch nicht aktiv. Die Punktzahl ist auf 225 hochgerechnet.") : null,
+      h("p",{class:"small"},"Dies ist eine Konzeptprüfung im Stil einer B1-Prüfung. Sie ist kein offizielles Zertifikat.")),
+    h("div",{class:"card"},
+      h("h3",{},"Textkarte für den Kommentar"), h("pre",{class:"copy"}, card),
+      h("div",{class:"nav"}, copyBtn, shareBtn)),
+    h("div",{class:"card note"},
+      h("h2",{}, NOTE_TITEL),
+      h("p",{}, note.acilis),
+      note.items.length ? h("ul",{}, note.items.map(t=>h("li",{},t))) : h("p",{},"Bu sefer özel bir konu görmedim, harikaydı."),
+      h("p",{}, "Haftaya yeni bir hikaye, yeni bir konsept sınavı geliyor. Zorlandığın konudan bir Grammatik-Tipp de paylaşırım. Komm, schau mit mir.")),
+    h("div",{class:"nav"}, h("button",{class:"sec", onclick:()=>{ S.a={}; S.text=""; go(0); }}, "Nochmal von vorn"), h("span"))
+  );
+}
+
+function render(){
+  const st = steps();
+  const cur = st[S.step];
+  app.replaceChildren();
+  if(cur.id!=="intro" && cur.id!=="res") app.appendChild(progress(S.step, st.length));
+  const pages = {
+    intro:pageIntro, l1:pageL1, l2:pageL2, l3:pageL3, s1:pageS1, s2:pageS2, w:pageW, res:pageResult,
+    h1:()=>hoerPage("Hörverstehen Teil 1","Du hörst fünf kurze Ausschnitte aus der Geschichte. Richtig oder falsch? Du hörst jeden Ausschnitt zweimal.",H1,1),
+    h2:()=>hoerPage("Hörverstehen Teil 2","Du hörst ein Gespräch zwischen Keloğlan und dem Riesen. Du hörst es einmal.",H2,2),
+    h3:()=>hoerPage("Hörverstehen Teil 3","Du hörst fünf kurze Ausschnitte. Richtig oder falsch? Du hörst jeden Ausschnitt zweimal.",H3,3)
+  };
+  app.appendChild(pages[cur.id]());
+  if(cur.id!=="intro" && cur.id!=="res") app.appendChild(nav(S.step));
+}
+render();
+</script>
+</body>
+</html>
