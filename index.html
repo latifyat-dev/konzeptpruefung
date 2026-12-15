@@ -407,7 +407,7 @@ function evaluate(){
   L1.items.forEach(it=>{ if(S.a["l1_"+it.n]===it.a) g+=L1.pts; }); add("L1", g, 25);
   g=0; L2.items.forEach(it=>{ if(S.a["l2_"+it.n]===it.a) g+=L2.pts; }); add("L2", g, 25);
   g=0; L3.items.forEach(it=>{ if(S.a["l3_"+it.n]===it.a) g+=L3.pts; }); add("L3", g, 25);
-  g=0; Object.keys(SB1.items).forEach(n=>{ const it=SB1.items[n]; if(S.a["s1_"+n]===String(it.a)) g+=SB1.pts; else r.wrongSB1.push(it.topic); }); add("SB1", g, 15);
+  g=0; Object.keys(SB1.items).forEach(n=>{ const it=SB1.items[n], v=S.a["s1_"+n]; if(v===String(it.a)) g+=SB1.pts; else if(v!==undefined && v!=="") r.wrongSB1.push(it.topic); }); add("SB1", g, 15);
   g=0; Object.keys(SB2.ans).forEach(n=>{ if(S.a["s2_"+n]===SB2.ans[n]) g+=SB2.pts; }); add("SB2", g, 15);
   if(HOEREN_AKTIV){
     g=0; H1.items.forEach(it=>{ if(S.a["h1_"+it.n]===(it.r?0:1)) g+=H1.pts; }); add("H1", g, 25);
@@ -415,6 +415,7 @@ function evaluate(){
     g=0; H3.items.forEach(it=>{ if(S.a["h3_"+it.n]===(it.r?0:1)) g+=H3.pts; }); add("H3", g, 25);
   }
   r.w = scoreWriting(S.text); add("W", r.w.total, 45);
+  r.answered = Object.values(S.a).filter(v=>v!==undefined && v!=="" && v!==null).length + (words(S.text).length>=5?1:0);
   r.pct = r.got/r.max;
   r.points = Math.round(r.pct*MAX_PUNKTE);
   r.rank = RAENGE.find(x=>r.points>=x.min);
@@ -422,6 +423,7 @@ function evaluate(){
   return r;
 }
 function hocaNote(r){
+  if(r.answered===0) return {acilis:"Henüz hiçbir soruyu işaretlememişsin dostum. Bir tur at, soruları birlikte çözelim, sonra konuşuruz, tamam mı?", items:[]};
   const items = [];
   const seen = new Set();
   r.wrongSB1.forEach(t=>{ if(!seen.has(t) && items.length<3){ seen.add(t); items.push(SB_NOTE[t]); } });
@@ -470,7 +472,7 @@ function pageResult(){
     h("div",{class:"card note"},
       h("h2",{}, NOTE_TITEL),
       h("p",{}, note.acilis),
-      note.items.length ? h("ul",{}, note.items.map(t=>h("li",{},t))) : h("p",{},"Bu sefer özel bir konu görmedim, harikaydı."),
+      note.items.length ? h("ul",{}, note.items.map(t=>h("li",{},t))) : r.answered===0 ? null : h("p",{},"Bu sefer özel bir konu görmedim, harikaydı."),
       h("p",{}, "Haftaya yeni bir hikaye, yeni bir konsept sınavı geliyor. Zorlandığın konudan bir Grammatik-Tipp de paylaşırım. Komm, schau mit mir.")),
     h("div",{class:"nav"}, h("button",{class:"sec", onclick:()=>{ S.a={}; S.text=""; go(0); }}, "Nochmal von vorn"), h("span"))
   );
