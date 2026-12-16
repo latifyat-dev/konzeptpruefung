@@ -63,6 +63,9 @@ pre.copy{background:#f3effb;border-radius:10px;padding:10px;white-space:pre-wrap
 /* ===== Einstellungen ===== */
 const HOEREN_AKTIV = true;           // true, sobald die Audiodateien in /audio liegen
 const NOTE_TITEL = "Latif Hoca'nın notu";
+const TEST_ID = "0002-keloglan";
+const ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSfuaOXurSPGsIYmUXFKdUoKGgvEwFoP4uOEk_Zeu30a1AWZtA/formResponse"; // Google-Formular (leer = nichts senden)
+const ENTRY = "entry.1995480767";
 const MAX_PUNKTE = 225;               // Schriftliche Prüfung (Lesen 75, Sprachbausteine 30, Hören 75, Schreiben 45)
 
 /* ===== Geschichte ===== */
@@ -156,13 +159,13 @@ const SB2 = {
   ans: {31:"e",32:"f",33:"c",34:"a",35:"b",36:"g",37:"m",38:"d",39:"k",40:"j"}
 };
 /* Hören: Texte stammen aus dem Video (Audio-Dateien folgen). r = richtig (true) / falsch (false) */
-const H1 = {pts:5, plays:2, items:[
+const H1 = {pts:5, plays:1, items:[
   {id:"h1_1", n:41, s:"Keloğlan besitzt am Anfang viel Gold und ein Pferd.", r:false},
   {id:"h1_2", n:42, s:"Der Bote des Sultans sucht einen mutigen Mann für eine schwere Aufgabe.", r:true},
   {id:"h1_3", n:43, s:"Der Spiegel gehörte der verstorbenen Frau des Sultans.", r:true},
   {id:"h1_4", n:44, s:"Die vornehmen Männer haben den Riesen besiegt.", r:false},
   {id:"h1_5", n:45, s:"Keloğlan bringt die Prinzessin zum Lächeln.", r:true}]};
-const H2 = {pts:2.5, plays:1, audio:"h2", items:[
+const H2 = {pts:2.5, plays:2, audio:"h2", items:[
   {n:46, s:"Der Riese fragt Keloğlan zuerst nach seinen Soldaten und seinem Gold.", r:true},
   {n:47, s:"Keloğlan hat nur etwas Käse und Zeit zum Reden dabei.", r:true},
   {n:48, s:"Der Riese möchte mit Keloğlan kämpfen.", r:false},
@@ -215,7 +218,30 @@ const BOLUM_NOTE = {
 
 /* ===== Hilfsfunktionen ===== */
 const app = document.getElementById("app");
-const S = { name:"", step:0, a:{}, text:"" };
+const S = { name:"", step:0, a:{}, text:"", sent:false };
+const LID = (function(){
+  const fromUrl = (new URLSearchParams(location.search).get("k")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
+  let id = fromUrl;
+  try{
+    if(id) localStorage.setItem("kp_lid", id);
+    else id = localStorage.getItem("kp_lid") || "";
+    if(!id){ id = "L" + Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem("kp_lid", id); }
+  }catch(e){ if(!id) id = "L" + Math.random().toString(36).slice(2,8).toUpperCase(); }
+  return id;
+})();
+function sendResult(r){
+  if(!ENDPOINT || S.sent || r.answered===0) return;
+  S.sent = true;
+  const body = JSON.stringify({test:TEST_ID, lid:LID, points:r.points, max:MAX_PUNKTE, bestanden:r.bestanden,
+    parts:r.parts, woerter:words(S.text).length, antworten:S.a});
+  try{ const fd = new URLSearchParams(); fd.append(ENTRY, body);
+    fetch(ENDPOINT,{method:"POST", mode:"no-cors", keepalive:true, body:fd}).catch(()=>{}); }catch(e){}
+}
+function datenHinweis(){
+  return h("p",{class:"small", style:"margin-top:18px;opacity:.85"},
+    "🔒 Öğrenim gelişimini takip etmek için cevapların isim olmadan, sana özel bir numarayla kaydedilir ve kullanılır. Numaran: ",
+    h("b",{}, LID), ". Silinmesini istersen numaranla bana DM at.");
+}
 function h(tag, attrs, ...kids){
   const e = document.createElement(tag);
   for(const k in (attrs||{})){
@@ -287,8 +313,8 @@ function pageIntro(){
   return h("div",{class:"card"},
     h("h2",{},"Willkommen zur Konzeptprüfung!"),
     h("p",{},"Du hast die Geschichte von Keloğlan und dem Spiegel der Prinzessin gesehen? Dann zeig, was du verstanden hast. Die Aufgaben sind nach dem Muster einer B1-Prüfung gebaut."),
-    h("p",{class:"small"},"Hoş geldin! Bu bir konsept sınavı: hikayeyi izlediysen soruları çözebilirsin. Hiçbir şey kaydedilmez, her şey tarayıcında kalır."),
-    h("p",{}, h("b",{},"Wie heißt du? "), "(Name oder Spitzname, frei wählbar)"),
+    h("p",{class:"small"},"Hoş geldin! Bu bir konsept sınavı: hikayeyi izlediysen soruları çözebilirsin. Adın kaydedilmez, sadece sonuç ekranında görünür."),
+    h("p",{}, h("b",{},"Wie heißt du? "), "(Name oder Spitzname, frei wählbar – wird nicht gespeichert)"),
     inp,
     h("div",{class:"warn", style:"margin-top:12px"}, "Dies ist eine Konzeptprüfung im Stil einer B1-Prüfung. Sie ist kein offizielles Zertifikat."),
     h("div",{class:"nav"}, h("span"), h("button",{onclick:()=>go(1)},"Los geht's"))
@@ -441,6 +467,7 @@ function hocaNote(r){
 }
 function pageResult(){
   const r = evaluate();
+  sendResult(r);
   const name = (S.name||"").trim() || "Gast";
   const sym = k=> (r.parts[k] ? (r.parts[k].got/r.parts[k].max>=0.6 ? "✅" : "🔸") : "");
   const lesen = (r.parts.L1.got+r.parts.L2.got+r.parts.L3.got)/75>=0.6 ? "✅":"🔸";
@@ -474,7 +501,7 @@ function pageResult(){
       h("p",{}, note.acilis),
       note.items.length ? h("ul",{}, note.items.map(t=>h("li",{},t))) : r.answered===0 ? null : h("p",{},"Bu sefer özel bir konu görmedim, harikaydı."),
       h("p",{}, "Haftaya yeni bir hikaye, yeni bir konsept sınavı geliyor. Zorlandığın konudan bir Grammatik-Tipp de paylaşırım. Komm, schau mit mir.")),
-    h("div",{class:"nav"}, h("button",{class:"sec", onclick:()=>{ S.a={}; S.text=""; go(0); }}, "Nochmal von vorn"), h("span"))
+    h("div",{class:"nav"}, h("button",{class:"sec", onclick:()=>{ S.a={}; S.text=""; S.sent=false; go(0); }}, "Nochmal von vorn"), h("span"))
   );
 }
 
@@ -485,12 +512,13 @@ function render(){
   if(cur.id!=="intro" && cur.id!=="res") app.appendChild(progress(S.step, st.length));
   const pages = {
     intro:pageIntro, l1:pageL1, l2:pageL2, l3:pageL3, s1:pageS1, s2:pageS2, w:pageW, res:pageResult,
-    h1:()=>hoerPage("Hörverstehen Teil 1","Du hörst fünf kurze Ausschnitte aus der Geschichte. Richtig oder falsch? Du hörst jeden Ausschnitt zweimal.",H1,1),
-    h2:()=>hoerPage("Hörverstehen Teil 2","Du hörst ein Gespräch zwischen Keloğlan und dem Riesen. Du hörst es einmal.",H2,2),
+    h1:()=>hoerPage("Hörverstehen Teil 1","Du hörst fünf kurze Ausschnitte aus der Geschichte. Richtig oder falsch? Du hörst jeden Ausschnitt nur einmal.",H1,1),
+    h2:()=>hoerPage("Hörverstehen Teil 2","Du hörst ein Gespräch zwischen Keloğlan und dem Riesen. Du hörst es zweimal.",H2,2),
     h3:()=>hoerPage("Hörverstehen Teil 3","Du hörst fünf kurze Ausschnitte. Richtig oder falsch? Du hörst jeden Ausschnitt zweimal.",H3,3)
   };
   app.appendChild(pages[cur.id]());
   if(cur.id!=="intro" && cur.id!=="res") app.appendChild(nav(S.step));
+  app.appendChild(datenHinweis());
 }
 render();
 </script>
