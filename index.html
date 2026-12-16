@@ -369,12 +369,13 @@ function pageS2(){
     h("p",{class:"small"}, list),
     inlineGaps(SB2.text, n=> selectBox("s2_"+n, opts)));
 }
-function audioItem(src, maxPlays, key){
+const AUDIO_V = "?v=2";
+function audioItem(src, maxPlays, key, label){
   const info = h("span",{class:"small"}, "");
-  const btn = h("button",{class:"sec"}, "▶ Anhören");
+  const btn = h("button",{class:"sec"}, label || "▶ Anhören");
   let plays = 0;
   function upd(){ info.textContent = " "+(maxPlays-plays)+" mal möglich"; if(plays>=maxPlays) btn.disabled = true; }
-  const a = new Audio(src);
+  const a = new Audio(src + AUDIO_V);
   a.addEventListener("ended", ()=>{ upd(); });
   a.addEventListener("error", ()=>{ info.textContent=" Audio noch nicht verfügbar"; btn.disabled=true; });
   btn.addEventListener("click", ()=>{ if(plays<maxPlays){ plays++; a.currentTime=0; a.play(); upd(); } });
@@ -383,6 +384,8 @@ function audioItem(src, maxPlays, key){
 }
 function hoerPage(titel, intro, cfg, teil){
   return h("div",{class:"card"}, h("h2",{},titel), h("p",{},intro),
+    h("div",{class:"q"}, audioItem("audio/anweisung_t"+teil+".mp3", 1, "anw"+teil, "▶ Anweisung"),
+      h("p",{class:"small"},"Önce talimatı dinle. Gong çalınca sınav metni başlıyor.")),
     cfg.audio ? h("div",{class:"q"}, audioItem("audio/"+cfg.audio+".mp3", cfg.plays, cfg.audio)) : null,
     cfg.items.map(it=>h("div",{class:"q"},
       !cfg.audio ? audioItem("audio/"+it.id+".mp3", cfg.plays, it.id) : null,
